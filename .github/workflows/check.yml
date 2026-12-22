@@ -18,7 +18,9 @@ jobs:
           - os: windows-latest
             name: windows
             bundles: nsis
-          - os: macos-latest
+          # macos-latest (arm64) frequently fails to acquire a hosted runner;
+          # the Intel image is still GitHub-hosted and available on this repo.
+          - os: macos-15-intel
             name: macos
             bundles: dmg
           - os: ubuntu-22.04
